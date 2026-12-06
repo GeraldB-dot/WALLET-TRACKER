@@ -1,0 +1,15 @@
+name: Test Discord
+on: workflow_dispatch
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send test alerts
+        env:
+          MAJORS: ${{ secrets.DISCORD_MAJORS }}
+          MEMES: ${{ secrets.DISCORD_MEMECOINS }}
+          DIGEST: ${{ secrets.DISCORD_DIGEST }}
+        run: |
+          curl -s -H "Content-Type: application/json" -d '{"content":"✅ Majors channel connected"}' "$MAJORS"
+          curl -s -H "Content-Type: application/json" -d '{"content":"✅ Memecoins channel connected"}' "$MEMES"
+          curl -s -H "Content-Type: application/json" -d '{"content":"✅ Daily digest channel connected"}' "$DIGEST"
